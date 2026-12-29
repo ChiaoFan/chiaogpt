@@ -47,9 +47,7 @@ export function GreetingHero({ onSuggestionSelect }: GreetingHeroProps) {
       {showContent && (
         <>
           <p className="animate-fade-up mt-3 max-w-md text-sm text-muted-foreground sm:text-base">
-            I'm ChiaoGPT — ask me anything about Chiao's experience, projects,
-            or skills.
-          </p>
+            I'm ChiaoGPT! Ask me anything about Chiao's life, hobbies, work experience, or whatever you're curious about.          </p>
           <SuggestedChips
             onSelect={onSuggestionSelect}
             className="animate-fade-up mt-6"

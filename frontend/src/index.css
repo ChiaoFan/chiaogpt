@@ -109,4 +109,9 @@
   body {
     @apply bg-background text-foreground font-sans;
   }
+  /* Show the hand cursor on anything clickable (Tailwind v4 defaults buttons to an arrow). */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    @apply cursor-pointer;
+  }
 }

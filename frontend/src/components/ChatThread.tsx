@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { ChatMessage } from "@/components/ChatMessage"
+import { SuggestedChips } from "@/components/SuggestedChips"
 import type { ChatMessage as ChatMessageType } from "@/types"
 
 interface ChatThreadProps {
   messages: ChatMessageType[]
   sessionStartedAt: Date | null
   onEditMessage: (id: string, content: string) => void
-  editDisabled: boolean
+  onSuggestionSelect: (question: string) => void
+  loading: boolean
 }
 
 function formatSessionTimestamp(date: Date) {
@@ -23,7 +25,8 @@ export function ChatThread({
   messages,
   sessionStartedAt,
   onEditMessage,
-  editDisabled,
+  onSuggestionSelect,
+  loading,
 }: ChatThreadProps) {
   const bottomRef = useRef<HTMLDivElement>(null)
 
@@ -44,9 +47,16 @@ export function ChatThread({
             key={message.id}
             message={message}
             onEdit={message.role === "user" ? onEditMessage : undefined}
-            editDisabled={editDisabled}
+            editDisabled={loading}
           />
         ))}
+        {/* Offer the suggested questions again once the latest answer is in. */}
+        {!loading && (
+          <SuggestedChips
+            onSelect={onSuggestionSelect}
+            className="animate-fade-up mt-4 px-4 sm:px-6"
+          />
+        )}
         <div ref={bottomRef} />
       </div>
     </ScrollArea>
