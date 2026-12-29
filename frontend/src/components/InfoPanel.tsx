@@ -67,11 +67,6 @@ const FEATURES: { icon: LucideIcon; title: string; description: string }[] = [
     description: "pgvector cosine similarity over 1024-dimension embeddings, not keyword matching",
   },
   {
-    icon: Quote,
-    title: "Source Citation",
-    description: "Every answer shows which document(s) it drew from",
-  },
-  {
     icon: Workflow,
     title: "Custom Ingestion Pipeline",
     description: "Hand-built chunking, embedding, and storage logic, not a template or no-code tool",

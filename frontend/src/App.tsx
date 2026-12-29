@@ -81,7 +81,8 @@ export default function App() {
           messages={messages}
           sessionStartedAt={sessionStartedAt}
           onEditMessage={handleEditMessage}
-          editDisabled={loading}
+          onSuggestionSelect={handleSend}
+          loading={loading}
         />
       ) : (
         <GreetingHero onSuggestionSelect={handleSend} />
